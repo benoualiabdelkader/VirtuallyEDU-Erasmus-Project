@@ -41,7 +41,27 @@ npm test
 npm run android    # then open android/ in Android Studio, or run gradlew assembleDebug
 ```
 
-`VITE_AI_GATEWAY`, set at build time, points to an AI gateway of your own, so that visitors need no key.
+## Accounts and server
+
+The server is Supabase: Postgres, sign-in, and one function for the AI. Without its settings the app still runs, on one device, with no account button.
+
+The record (posts read, decisions, practice count) follows a person between devices. Each post is saved as one row, so two devices can change different things at once. When both change the same post, the last one wins. Offline changes wait on the device and leave when the connection is back.
+
+```
+supabase/migrations/           the tables, who may read them, and the functions the app calls
+supabase/functions/baseera-ai/  keeps the AI key, counts calls for each person, chooses the model
+supabase/deploy.mjs            puts all of it on a Supabase project; safe to run again
+supabase/dev/server.mjs        the same server on your computer, with no Docker and no account
+src/cloud/                     the only code that talks to the server
+```
+
+Tables live in their own schema, `baseera`. The browser cannot write to a table: it calls a function, and each function checks who is asking. `tests/server.test.ts` runs the real migrations on a real Postgres and tries to break these rules.
+
+To connect it: copy `.env.example` to `.env.server`, fill in the project and an access token, and run `npm run deploy:server`. It writes `.env.production`, whose two values are public by design. Use a new Supabase project: the script stops if it finds tables it does not know.
+
+To try it locally: `npm run server`, then put `VITE_SUPABASE_URL=http://127.0.0.1:54321` and `VITE_SUPABASE_KEY=local` in `.env.development.local`.
+
+Limits: without an email service (`SMTP_*`), addresses are not confirmed and a forgotten password cannot be reset. *Delete my data* removes what this app holds; the sign-in itself (the email) stays until it is deleted in Supabase.
 
 ## How it is built
 
@@ -62,7 +82,7 @@ legacy/                  the hackathon version and its documents
 
 ## Privacy
 
-Posts, answers and photos stay on the device. Text leaves only if you ask for the AI reading, and goes to the provider you chose. A screenshot is sent only when you use *From a screenshot*. There are no accounts.
+Photos stay on the device. Posts and answers stay there too, unless the person makes an account to keep their record; then the posts they read are saved to it, and only they can open them. Text leaves only if you ask for the AI reading, and goes to the provider you chose. A screenshot is sent only when you use *From a screenshot*.
 
 ## Limits
 

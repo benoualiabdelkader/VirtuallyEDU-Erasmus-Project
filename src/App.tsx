@@ -1,6 +1,8 @@
 import { useEffect } from "react";
+import { useReset } from "./cloud/client";
 import { L } from "./i18n";
 import { put, useApp, type Tab } from "./state";
+import { Account } from "./ui/Account";
 import { AiDialog } from "./ui/AiDialog";
 import { Check } from "./ui/Check";
 import { Journal } from "./ui/Journal";
@@ -11,7 +13,7 @@ import { Welcome } from "./ui/Welcome";
 import { Eye, Icon } from "./ui/kit";
 
 export function App() {
-  const { en, seen, tab, open, entries, msg, ai } = useApp(), entry = entries.find((e) => e.id === open);
+  const { en, seen, tab, open, entries, msg, ai, account } = useApp(), reset = useReset(), entry = entries.find((e) => e.id === open);
   useEffect(() => { document.documentElement.lang = en ? "en" : "ar"; document.documentElement.dir = en ? "ltr" : "rtl"; }, [en]);
   useEffect(() => { window.scrollTo(0, 0); }, [tab, open]);
   const tabs: [Tab, string, string][] = [["check", L("الرئيسية", "Home"), "house"], ["photo", L("صورة", "Photo"), "camera"], ["practice", L("تدرّب", "Practise"), "target"], ["journal", L("سجلّك", "Record"), "chart-bar"]];
@@ -24,7 +26,7 @@ export function App() {
         <button className="plain" lang={en ? "ar" : "en"} onClick={() => put({ en: !en, msg: null })}>{en ? "العربية" : "English"}</button>
       </header>
       {tab === "check" ? (entry ? <Reading key={entry.id} entry={entry} /> : <Check />) : tab === "photo" ? <Photo /> : tab === "practice" ? <Practice /> : <Journal />}
-      {ai && <AiDialog />}
+      {ai && <AiDialog />}{(account || reset) && <Account onClose={() => put({ account: false })} />}
       {msg && <div className="toast" role="status"><span>{msg.text}</span>{msg.undo && <button onClick={msg.undo}>{L("تراجع", "Undo")}</button>}</div>}
     </div>
   );
