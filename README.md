@@ -1,216 +1,75 @@
-# Baseera — Digital Literacy Evaluation Platform
+# Baseera · بصيرة
 
-Baseera is an evaluation platform and mobile application developed for the **Erasmus+ VirtuallyEDU** initiative. It prompts users to pause, evaluate emotional framing, and critically assess digital content before sharing online.
+Look twice before you share. Paste a post, and Baseera shows which words push you to feel, what in it can be checked, and what is missing. The decision stays yours.
 
----
+**Try it:** https://benoualiabdelkader.github.io/Portfolio/apps/baseera/ (English and Arabic, nothing to install)
 
-## Overview
+![The Baseera site with the app running in a phone frame](docs/site.png)
 
-The application analyzes user-submitted text and images for emotional bias, urgency manipulation, and framing patterns. Rather than classifying content as strictly "true" or "false", Baseera delivers Socratic reflection questions and references established media verification organizations (such as Reuters, Snopes, AP, and PolitiFact) to foster critical discernment.
+![A post with its pushing words marked, and the burgundy and green panels below it](docs/reading.png)
 
----
+> Teaching minds to doubt, not machines to decide.
 
-## Core Features
+## What it does
 
-- **Multimodal Evaluation**: Analyzes text submissions and image files for framing and emotional bias.
-- **Socratic Reflection Prompts**: Generates context-specific questions that prompt critical evaluation.
-- **Cognitive Bias Metric**: Displays a calibrated 0–100 scale indicating urgency and emotional loading.
-- **Verification References**: Cites established independent fact-checking and media evaluation entities.
-- **Local Observation Ledger**: Stores evaluation history locally in the browser/client without external tracking.
-- **LiteLLM Gateway Compatibility**: Integrates through a centralized AI infrastructure layer supporting LiteLLM proxies and OpenAI-compatible endpoints.
+| | |
+|---|---|
+| **Read a post** | Marks eight techniques, such as rush, fear and unnamed experts, in English, French and Arabic. Lists the claims you can check, with real searches on fact-checking sites. |
+| **Pause** | Twenty seconds and three questions before you decide to share. |
+| **Before a photo** | Shows the place, time and device hidden in a photo, covers faces or plates, and saves a clean copy. |
+| **Practise** | Eight invented posts to train your eye. |
+| **Your record** | What you read and what you decided, counted from your own use. |
 
----
+AI is optional. With a free Groq key, or Gemini or OpenRouter, it explains the marked words, asks questions about your own post, and reads screenshots.
 
-## Interface Showcase & Live Demo
+## One app, and a site around it
 
-### Launch Screen — Baseera Digital Literacy Coach
+Baseera is a phone app. The same build is also its website: a phone opens the app, a computer opens a page that explains it and runs the real app inside a phone frame. `?app` and `?site` choose one directly.
 
-The welcoming splash screen setting the stage for a secure, intelligent, and mindful digital experience. It features a premium, minimalist design that reflects the award-winning nature of the platform.
+**Android:** [download the APK](https://github.com/benoualiabdelkader/VirtuallyEDU-Erasmus-Project/releases/latest). It is a test build, so Android asks you to allow the install, and you remove the old copy before a new one.
 
-![Launch Screen - Baseera Digital Literacy Coach](docs/images/launch_screen.jpg)
+## The design
 
----
+The burgundy, the serif headings and the eye are those of the hackathon app. Burgundy marks what a post makes you feel, and the original green marks what can be checked. The eye follows the pointer on the site and your typing in the app. Icons are [Phosphor](https://phosphoricons.com). Photos are CC0 or public domain, listed in [`credits.txt`](public/img/credits.txt).
 
-### Share with Intention + AI-Powered Fact Checking + Cultivate Critical Thinking
+## Run it
 
-- **Share with Intention**: Pause and reflect on the accuracy of digital media before passing it along to others.
-- **AI-Powered Fact Checking**: Harness intelligent analysis to unpack biases, detect anomalies, and verify sources instantly.
-- **Cultivate Critical Thinking**: Develop daily discernment habits that empower you to navigate digital information with confidence.
-
-![Share with Intention + AI-Powered Fact Checking + Cultivate Critical Thinking](docs/images/onboarding_screens.jpg)
-
----
-
-### Digital Clarity Hub + Share To Analyze + AI Analysis Result
-
-- **Digital Clarity Hub**: Analyze content for bias and accuracy, and track your weekly activity with interactive stats and essential tools like Privacy Scan and Fact History.
-- **Share To Analyze**: Upload or paste links, articles, or media to evaluate factual claims and detect manipulation techniques, backed by advanced verification protocols.
-- **AI Analysis Result**: Discover emotional bias levels, explore critical reflection questions, and review verified related sources to strengthen your digital resilience.
-
-![Digital Clarity Hub + Share To Analyze + AI Analysis Result](docs/images/core_application_screens.jpg)
-
----
-
-### QR CODE Demo
-
-Scan this QR code with any mobile device to download the standalone Android application package (`baseera.apk`) or test via the responsive web application:
-
-<p align="center">
-  <img src="docs/images/demo_apk_qr_code.jpg" width="220" alt="Baseera APK Demo QR Code" />
-</p>
-
-- **Direct APK Download**: [mediafire.com/file/ppu23zjxboczhhf/baseera.apk/file](https://www.mediafire.com/file/ppu23zjxboczhhf/baseera.apk/file)
-- **Instant Guest Testing**: Launch the app and select **Continue as Guest** to evaluate features without registration.
-
----
-
-## Technology Stack
-
-| Layer | Technology | Purpose |
-|---|---|---|
-| Language | TypeScript 5+ | Type safety and domain contracts |
-| UI Framework | React 19 | Component hierarchy and state rendering |
-| Routing | React Router 7 | Client-side view routing |
-| Styling | Tailwind CSS 3 | Utility layout and restrained design system |
-| Build Tool | Vite 8 | Fast development bundling and compilation |
-| AI Integration | LiteLLM / OpenAI Gateway | Centralized LLM routing and inference |
-| Mobile Shell | Capacitor 8 | Android WebView deployment target |
-| Test Runner | Vitest 5 | Unit and integration test execution |
-| Linter | Oxlint 1.8+ | High-performance static analysis |
-
----
-
-## Architecture
-
-The client application operates as a single-page application (SPA) with in-memory session management and client persistence:
-
-```
-[Browser / Android WebView]
-           │
-     React 19 Shell
-     (Routes, App)
-      │          │
-   Screens    Services
-      │          │
-      ▼          ▼
-  Store.ts   AuthService
-      │          │
-      ▼          ▼
- localStorage  AIProvider (LiteLLM Proxy / Direct Gateway)
-                     │
-                     ▼
-             [LLM Inference]
-```
-
-### AI Service Layer (`src/services/aiProvider.ts`)
-LLM inference requests pass through a centralized infrastructure service. The service formats multimodal payloads, enforces strict JSON response validation, strips reasoning tokens (such as Qwen `<think>` blocks), and provides deterministic fallback responses if connectivity fails.
-
----
-
-## Prerequisites
-
-- **Node.js**: `v20.x` or higher
-- **npm**: `v10.x` or higher
-- **Optional**: Python 3.10+ (for running a local LiteLLM proxy instance)
-
----
-
-## Installation & Setup
-
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/benoualiabdelkader/VirtuallyEDU-Erasmus-Project.git
-   cd VirtuallyEDU-Erasmus-Project/baseera
-   ```
-
-2. **Install project dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Configure environment variables**:
-   Create a local `.env` file based on `.env.example`:
-   ```bash
-   cp .env.example .env
-   ```
-
-   Update the values in `.env`:
-   ```ini
-   VITE_AI_BASE_URL=https://api.groq.com/openai/v1
-   VITE_AI_API_KEY=your_api_key_here
-   VITE_AI_MODEL=qwen/qwen3.8-27b
-   ```
-
----
-
-## Running Locally
-
-### Development Server
 ```bash
-cd baseera
+npm install
 npm run dev
-```
-The application will be accessible at `http://localhost:5173`.
-
-### Running with LiteLLM Proxy (Recommended for Enterprise / Multi-Model setups)
-1. Install LiteLLM:
-   ```bash
-   pip install litellm
-   ```
-2. Start the proxy with the provided configuration:
-   ```bash
-   export GROQ_API_KEY="your_api_key_here"
-   litellm --config config/litellm_config.yaml --port 4000
-   ```
-3. Point `.env` to the proxy:
-   ```ini
-   VITE_AI_BASE_URL=http://localhost:4000/v1
-   VITE_AI_MODEL=baseera-default
-   ```
-
----
-
-## Verification & Testing
-
-Navigate to the `baseera` directory to run verification commands:
-
-```bash
-cd baseera
-```
-
-### Automated Test Suite
-Runs all 49 unit and integration tests across storage, authentication, and AI provider fallback chains:
-```bash
 npm test
+npm run android    # then open android/ in Android Studio, or run gradlew assembleDebug
 ```
 
-### Static Analysis & Linting
-Enforces code quality, React Compiler rules, and type discipline:
-```bash
-npm run lint
+`VITE_AI_GATEWAY`, set at build time, points to a shared AI gateway so that visitors need no key.
+
+## How it is built
+
+```
+src/core/techniques.ts   the eight techniques and their patterns
+src/core/read.ts         marks, claims, what is missing, and the check on the AI's answer
+src/core/coach.ts        what the AI is asked
+src/core/photo.ts        reads EXIF, draws a clean copy
+src/ui/                  one file per screen of the app
+src/site/                the website around the app
+android/                 the Capacitor app
+legacy/                  the hackathon version and its documents
 ```
 
-### Production Build
-Verifies TypeScript compilation and creates the production distribution:
-```bash
-npm run build
-```
+- **It gives no verdict and no score.** A mark is a reason to look twice. A true story can shout, and a false one can be calm.
+- **The AI cannot invent a quote.** Each marked phrase must be in the post word for word, or it is dropped. The same goes for claims.
+- **Links are searches.** Baseera does not say what Reuters or Misbar found. It opens the search.
 
----
+## Privacy
 
-## Android Deployment
+Posts, answers and photos stay on the device. Text leaves only if you ask for the AI reading, and goes to the provider you chose. A screenshot is sent only when you use *From a screenshot*. There are no accounts.
 
-The repository includes a configured Capacitor setup for building native Android APKs:
+## Limits
 
-```bash
-cd baseera
-npm run build
-npx cap sync android
-npx cap open android
-```
+- The patterns miss irony, dialect and new phrasing. The AI reading catches more of these.
+- It cannot open links. Paste the words of the post.
+- It reads hidden data from JPEG photos. Other formats are still saved clean.
 
----
+## Origin
 
-## License & Attribution
-
-Developed under the **Erasmus+ VirtuallyEDU** project framework.
+Baseera began at the VirtuallyEDU digital hackathon of Erasmus+, by a team from five countries: Abdelkader (Algeria, engineering and lead), Azatuhi (Armenia), Fotini (Greece), Anastasia (Ukraine) and Milena (Georgia). The hackathon version showed sample numbers and simulated its privacy scan. Version 2 replaces both with real ones, and is in [`src/`](src). The first version is in [`legacy/`](legacy).

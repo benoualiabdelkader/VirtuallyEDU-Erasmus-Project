@@ -1,48 +1,30 @@
-name: CI
-
-on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-
+name: ci
+on: { push: { branches: [main], tags: ["v*"] }, pull_request: {} }
 jobs:
-  verify:
-    name: Lint, Test & Build
+  web:
     runs-on: ubuntu-latest
-
-    defaults:
-      run:
-        working-directory: baseera
-
-    env:
-      VITE_AI_API_KEY: ci-test-key
-      VITE_GROQ_API_KEY: ci-test-key
-      VITE_AI_BASE_URL: https://api.groq.com/openai/v1
-      VITE_AI_MODEL: qwen/qwen3.8-27b
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: 'npm'
-          cache-dependency-path: baseera/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Static Analysis (oxlint)
-        run: npm run lint
-
-      - name: Type Check (tsc)
-        run: npx tsc -b
-
-      - name: Test Suite (vitest)
-        run: npm test
-
-      - name: Production Build
-        run: npm run build
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+  android:
+    needs: web
+    permissions: { contents: write }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21, cache: gradle }
+      - run: npm ci && npm run android
+      - run: sh gradlew assembleDebug --no-daemon
+        working-directory: android
+      - uses: actions/upload-artifact@v4
+        with: { name: baseera-debug-apk, path: android/app/build/outputs/apk/debug/app-debug.apk }
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk baseera.apk && gh release create "$GITHUB_REF_NAME" baseera.apk --title "Baseera $GITHUB_REF_NAME" --notes "Android test build."
+        env: { GH_TOKEN: "${{ github.token }}" }

@@ -1,0 +1,13 @@
+import type { TechId } from "./techniques";
+/* Every post here is invented for practice. */
+export interface Post { id: string; en: string; ar: string; img?: string; main: TechId; others: TechId[] }
+export const POSTS: Post[] = [
+  { id: "water", img: "./img/water.webp", main: "authority", others: ["fear", "chain", "urgency"], en: "URGENT!! Doctors confirm that tap water in 14 cities now contains a toxic metal. The media won't tell you. Share this with everyone you know before it's deleted!", ar: "عاجل!! أطباء يؤكدون أن ماء الحنفية في 14 مدينة يحتوي على معدن سام. الإعلام لا يتكلم. انشرها إلى كل من تعرف قبل الحذف!" },
+  { id: "data", img: "./img/data.webp", main: "bait", others: ["chain", "urgency"], en: "Your operator is 10 years old! Get 50 GB free, only today. Forward to 10 friends and claim your gift at the link.", ar: "بمناسبة عيد ميلاد المتعامل: 50 جيغا مجانا اليوم فقط. أرسلها إلى 10 أشخاص وخذ هديتك من الرابط." },
+  { id: "garlic", img: "./img/garlic.webp", main: "absolute", others: ["authority", "secret"], en: "Garlic water on an empty stomach cures diabetes in 7 days, guaranteed 100%. My neighbour stopped all his medicine.", ar: "ماء الثوم على الريق يشفي من السكري في 7 أيام، مضمون 100%. جاري أوقف كل أدويته." },
+  { id: "exam", img: "./img/exam.webp", main: "urgency", others: ["chain", "authority"], en: "Breaking: the final exam date has changed to next Sunday. Send this to all groups right now, the ministry will announce it later.", ar: "عاجل: تغير موعد الامتحان النهائي إلى الأحد القادم. انشروها في كل المجموعات فورا، الوزارة ستعلن لاحقا." },
+  { id: "phone", img: "./img/phone.webp", main: "fear", others: ["authority"], en: "Charging your phone near your bed is deadly. It sends waves that kill brain cells while you sleep, and your children are at risk.", ar: "شحن الهاتف قرب السرير قاتل. يرسل موجات تقتل خلايا الدماغ وأنت نائم، وأطفالكم في خطر." },
+  { id: "moon", img: "./img/moon.webp", main: "secret", others: ["absolute"], en: "What they're hiding about the old station under the lake. Nobody is talking about this. Wake up and look at the photos.", ar: "ما يخفونه عنكم حول المحطة القديمة تحت البحيرة. لا أحد يتحدث عن هذا. استيقظوا وانظروا إلى الصور." },
+  { id: "tree", img: "./img/tree.webp", main: "chain", others: [], en: "Forward this prayer tree to 12 people tonight. Someone broke the chain last year and lost his job.", ar: "أرسلها إلى 12 شخص الليلة. واحد كسر السلسلة العام الماضي وخسر عمله. أمانة في عنقك." },
+  { id: "bridge", img: "./img/bridge.webp", main: "shout", others: ["fear"], en: "THE BRIDGE IS GOING TO FALL!!! LOOK AT THIS CRACK!!! 😱😱", ar: "الجسر سيسقط!!! شاهدوا هذا الشق!!! 😱😱 لماذا لا يتحرك أحد؟؟؟" },
+];

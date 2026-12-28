@@ -1,0 +1,1 @@
+{ "name": "Baseera", "short_name": "Baseera", "description": "Look twice before you share.", "start_url": "./", "display": "standalone", "background_color": "#8A1538", "theme_color": "#8A1538", "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }
