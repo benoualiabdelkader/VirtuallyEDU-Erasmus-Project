@@ -28,3 +28,18 @@ jobs:
       - if: startsWith(github.ref, 'refs/tags/v')
         run: cp android/app/build/outputs/apk/debug/app-debug.apk baseera.apk && gh release create "$GITHUB_REF_NAME" baseera.apk --title "Baseera $GITHUB_REF_NAME" --notes "Android test build."
         env: { GH_TOKEN: "${{ github.token }}" }
+  pages:
+    if: github.ref == 'refs/heads/main'
+    needs: web
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: "${{ steps.deploy.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci && npm run build
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: dist }
+      - id: deploy
+        uses: actions/deploy-pages@v4

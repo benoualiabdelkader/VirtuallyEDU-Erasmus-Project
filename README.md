@@ -2,7 +2,7 @@
 
 Look twice before you share. Paste a post, and Baseera shows which words push you to feel, what in it can be checked, and what is missing. The decision stays yours.
 
-**Try it:** https://benoualiabdelkader.github.io/Portfolio/apps/baseera/ (English and Arabic, nothing to install)
+**Try it:** https://benoualiabdelkader.github.io/VirtuallyEDU-Erasmus-Project/ (English and Arabic, nothing to install)
 
 ![The Baseera site with the app running in a phone frame](docs/site.png)
 
@@ -41,7 +41,7 @@ npm test
 npm run android    # then open android/ in Android Studio, or run gradlew assembleDebug
 ```
 
-`VITE_AI_GATEWAY`, set at build time, points to a shared AI gateway so that visitors need no key.
+`VITE_AI_GATEWAY`, set at build time, points to an AI gateway of your own, so that visitors need no key.
 
 ## How it is built
 
