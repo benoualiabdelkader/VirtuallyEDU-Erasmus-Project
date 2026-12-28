@@ -1,6 +1,6 @@
 /* Optional AI, through any OpenAI-compatible service. The key stays in this browser. */
 export interface AiSettings { provider: string; key: string; model: string; vision?: string }
-const HOSTED = (import.meta.env.VITE_AI_GATEWAY as string | undefined)?.replace(/\/$/, ""), KEY = "ai.v1";
+const HOSTED = (import.meta.env.VITE_AI_GATEWAY as string | undefined)?.replace(/\/$/, ""), KEY = "baseera.ai";
 export const PROVIDERS = [
   ...(HOSTED ? [{ id: "hosted", name: "Hosted (no key needed)", base: HOSTED, keyless: true }] : []),
   { id: "groq", name: "Groq", base: "https://api.groq.com/openai/v1", keyless: false },
